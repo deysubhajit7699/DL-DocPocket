@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocPocket download</title>
+<meta name="description" content="DocPocket is a free Android app that opens and edits PDF, Word, Excel and PowerPoint files with no ads and no internet access. Download the APK and install it in a minute.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--teal:#0f766e;--deep:#0a4f4a;--mint:#e6f4f1;--ink:light-dark(#10201e,#e8f3f1);--bg:light-dark(#ffffff,#0b1615);--soft:light-dark(#f2f7f6,#12211f);--line:light-dark(#d9e6e3,#24403c);--muted:light-dark(#4b5f5c,#a7bbb7);--amber:#f59e0b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.band{padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
+h3{font-size:19px}
+p{margin:0 0 1em;max-width:62ch}
+
+/* top */
+nav{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);background:var(--deep);color:#fff}
+nav b{font-size:19px}
+nav a{margin-left:auto;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px;background:#ffffff1f}
+.logo{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--teal),var(--deep));color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:end}
+.hero .copy{padding-bottom:clamp(36px,6vw,80px);align-self:center}
+.lead{font-size:clamp(18px,2.2vw,21px);opacity:.95}
+.dl{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--deep);text-decoration:none;font-weight:700;font-size:20px;padding:16px 28px;border-radius:16px;box-shadow:0 10px 30px #0003;margin:8px 0 14px}
+.dl:hover{transform:translateY(-1px)}
+.dl:focus-visible,.tab:focus-visible,nav a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.dl svg{width:26px;height:26px}
+.meta{font-size:15px;opacity:.85;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-size:15px}
+.phone{justify-self:center;width:min(300px,100%);background:#111;border-radius:40px 40px 0 0;padding:12px 12px 0;box-shadow:0 -10px 60px #0005}
+.phone img{border-radius:30px 30px 0 0;width:100%}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;counter-reset:s;margin-top:28px}
+.step{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-bottom:14px}
+.step p{margin:0;color:var(--muted)}
+.note{margin-top:22px;background:light-dark(#fff7e6,#2a2210);border:1px solid light-dark(#f6d58e,#5c4818);border-radius:16px;padding:16px 20px}
+.note p{margin:0;max-width:none}
+
+/* tour */
+.tour{background:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.tab{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.show{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.show figure{margin:0;background:#111;border-radius:32px;padding:10px}
+.show figure img{border-radius:24px;width:100%}
+.show ul{padding-left:1.2em;margin:0}
+.show li{margin-bottom:8px}
+
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:24px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+td:first-child{font-weight:600}
+.yes{color:var(--teal);font-weight:600}
+@media(prefers-color-scheme:dark){.yes{color:#5eead4}}
+
+/* privacy */
+.privacy{background:var(--deep);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;margin-top:28px}
+.facts b{display:block;font-size:clamp(30px,4vw,42px);line-height:1.1;color:#5eead4}
+.facts span{opacity:.9}
+
+/* faq + footer */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px;min-height:28px}
+details p{margin:12px 0 0;color:var(--muted)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow-wrap:anywhere;background:var(--soft);padding:2px 6px;border-radius:6px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+
+@media(max-width:760px){
+  .hero .wrap,.show{grid-template-columns:minmax(0,1fr)}
+  .hero .copy{padding-bottom:8px}
+  .phone{width:min(280px,80%)}
+  .show figure{max-width:300px;margin:0 auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dl:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo"><img src="img/icon.svg" alt="" width="24" height="24"></span>
+  <b>DocPocket</b>
+  <a href="#install">How to install</a>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Open any document. No ads, no waiting.</h1>
+      <p class="lead">DocPocket opens PDF, Word, Excel and PowerPoint files on your Android phone the moment you tap them, and lets you edit and save them too. It's free.</p>
+      <a class="dl" id="dl" href="DocPocket.apk" download="DocPocket.apk" type="application/vnd.android.package-archive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 10 6 6 6-6"/><path d="M4 20h16"/></svg>
+        Download for Android
+      </a>
+      <p class="meta">Version 1.0 · 2.6 MB · Android 8.0 or newer</p>
+      <ul class="chips">
+        <li>PDF</li><li>Word .docx</li><li>Excel .xlsx / .csv</li><li>PowerPoint .pptx</li><li>Text</li><li>Images</li>
+      </ul>
+    </div>
+    <div class="phone"><img src="img/home.jpg" alt="DocPocket home screen with an Open a file button, New Word, New Excel and New Text buttons, and a recent files list" width="480" height="981"></div>
+  </div>
+</header>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>Install it in under a minute</h2>
+    <p>DocPocket isn't on the Play Store, so Android will ask you once to allow the install. This is normal for apps downloaded from a website.</p>
+    <div class="steps">
+      <div class="step"><h3>Download</h3><p>Tap <b>Download for Android</b> above. If Chrome asks whether to keep the file, tap <b>Download anyway</b>.</p></div>
+      <div class="step"><h3>Open the file</h3><p>Tap the downloaded <b>DocPocket.apk</b> in the notification bar, or in Files → Downloads.</p></div>
+      <div class="step"><h3>Allow the install</h3><p>If you see "For your security…", tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</p></div>
+      <div class="step"><h3>Install and open</h3><p>Tap <b>Install</b>. Next time you open a PDF or Office file, pick <b>DocPocket</b> and tap <b>Always</b>.</p></div>
+    </div>
+    <div class="note"><p><b>Seeing a Google Play Protect warning?</b> Play Protect warns about any app it hasn't seen in the Play Store. Tap <b>More details</b> → <b>Install anyway</b>. DocPocket asks for no permissions and can't connect to the internet.</p></div>
+  </div>
+</section>
+
+<section class="band tour">
+  <div class="wrap">
+    <h2>One app for every office file</h2>
+    <div class="tabs" role="tablist" aria-label="File types">
+      <button class="tab" role="tab" id="t-pdf" aria-selected="true" aria-controls="panel">PDF</button>
+      <button class="tab" role="tab" id="t-excel" aria-selected="false" aria-controls="panel">Excel</button>
+      <button class="tab" role="tab" id="t-slides" aria-selected="false" aria-controls="panel">PowerPoint</button>
+      <button class="tab" role="tab" id="t-home" aria-selected="false" aria-controls="panel">Word &amp; more</button>
+    </div>
+    <div class="show" id="panel" role="tabpanel" aria-live="polite">
+      <figure><img id="shot" src="img/pdf.jpg" alt="A PDF open in DocPocket" width="480" height="981"></figure>
+      <div>
+        <h3 id="ttl">Read, search and mark up PDFs</h3>
+        <ul id="pts">
+          <li>Smooth scrolling and pinch to zoom, even for long files</li>
+          <li>Find any word in the document</li>
+          <li>Draw, highlight and add text notes, then save them into the PDF</li>
+          <li>Opens password-protected PDFs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What it can do</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>File</th><th>View</th><th>Edit and save</th></tr></thead>
+        <tbody>
+          <tr><td>PDF</td><td class="yes">Yes</td><td>Pen, highlighter, text notes</td></tr>
+          <tr><td>Word .docx</td><td class="yes">Yes, page view or mobile reading view</td><td>Text, bold / italic / underline, lists, tables</td></tr>
+          <tr><td>Excel .xlsx .xls .csv</td><td class="yes">Yes, all sheets</td><td>Cells and formulas; common formulas like SUM, AVERAGE and IF update as you type</td></tr>
+          <tr><td>PowerPoint .pptx</td><td class="yes">Yes</td><td>Text on slides and in tables</td></tr>
+          <tr><td>Text .txt</td><td class="yes">Yes</td><td>Full editing</td></tr>
+          <tr><td>New files</td><td></td><td>Create a blank Word, Excel or text file</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:18px;color:var(--muted)">Not supported yet: the old .doc and .ppt formats, and OpenDocument .odt / .odp files. Old .xls files open, but they are saved as .xlsx. Charts and SmartArt show as placeholders.</p>
+  </div>
+</section>
+
+<section class="band privacy">
+  <div class="wrap">
+    <h2>Your files stay on your phone</h2>
+    <p>Most free document readers make money from ads and tracking. DocPocket has no ads, and Android itself stops it from going online: the app doesn't have the internet permission.</p>
+    <div class="facts">
+      <div><b>0 ads</b><span>No pop-ups and no waiting before a file opens</span></div>
+      <div><b>0 permissions</b><span>No internet, contacts, location or storage access. It only sees the files you choose.</span></div>
+      <div><b>2.6 MB</b><span>Small download that works fully offline</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. There are no ads, subscriptions or in-app purchases.</p></details>
+    <details><summary>Will editing damage my file?</summary><p>DocPocket only changes the parts you edited and keeps everything else in the file as it was. The saved file opens normally in Microsoft Office.</p></details>
+    <details><summary>Why does Android warn me when I install it?</summary><p>Android shows a warning for every app installed from outside the Play Store. DocPocket asks for no permissions, so it can't reach the internet or read anything except the file you open.</p></details>
+    <details><summary>How do I update it?</summary><p>Download the new version from this page and install it over the old one. Your recent files list is kept.</p></details>
+    <details><summary>How can I check the download is genuine?</summary><p>The SHA-256 fingerprint of DocPocket.apk version 1.0 is <code>F9D75712BEB660D42C7A14845B39F8A3602E57BF8CF6985E51CAE864BBC00E5C</code></p></details>
+    <p style="margin-top:28px"><a class="dl" href="DocPocket.apk" download="DocPocket.apk" style="background:var(--teal);color:#fff">Download DocPocket</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>DocPocket 1.0 for Android</span>
+    <span>No ads · No tracking · Works offline</span>
+  </div>
+</footer>
+
+<script>
+{
+  const tour = {
+    pdf: { img: 'img/pdf.jpg', alt: 'A PDF open in DocPocket', title: 'Read, search and mark up PDFs',
+      pts: ['Smooth scrolling and pinch to zoom, even for long files', 'Find any word in the document', 'Draw, highlight and add text notes, then save them into the PDF', 'Opens password-protected PDFs'] },
+    excel: { img: 'img/excel.jpg', alt: 'An Excel sheet being edited in DocPocket', title: 'Edit spreadsheets with live totals',
+      pts: ['Tap a cell, type, press Enter: the next cell is ready', 'Common formulas such as SUM, AVERAGE and IF update as you type', 'Switch between sheets with the tabs at the bottom', 'Saved files keep their formulas and formatting in Excel'] },
+    slides: { img: 'img/slides.jpg', alt: 'A PowerPoint presentation open in DocPocket', title: 'View and fix presentations',
+      pts: ['Slides keep their colours, shapes, pictures and tables', 'Tap Edit to change any text on a slide', 'Add bullet points and fix typos before a meeting'] },
+    home: { img: 'img/home.jpg', alt: 'DocPocket home screen', title: 'Word documents, text files and new files',
+      pts: ['Read Word files in page view, or a reading view sized for your phone', 'Edit text, lists and tables, with bold, italic and underline', 'Create a new Word, Excel or text file in one tap', 'Open files straight from WhatsApp, Gmail or your file manager'] }
+  };
+  const shot = document.getElementById('shot'), ttl = document.getElementById('ttl'), pts = document.getElementById('pts');
+  const tabs = [...document.querySelectorAll('.tab')];
+  const pick = (btn) => {
+    const t = tour[btn.id.slice(2)];
+    tabs.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+    shot.src = t.img; shot.alt = t.alt; ttl.textContent = t.title;
+    pts.innerHTML = t.pts.map(p => '<li>' + p + '</li>').join('');
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n); }
+    });
+  });
+}
+</script>
+</body>
+</html>
