@@ -1,0 +1,17 @@
+# Signing key and its passwords: never commit these
+*.jks
+*.keystore
+keystore.properties
+
+# Machine-specific and generated files
+local.properties
+.gradle/
+build/
+node_modules/
+.claude/
+
+# Outputs from manual testing
+testfiles/out/
+
+# Zipped copy of site/ (rebuild it from site/ when needed)
+DocPocket-website.zip

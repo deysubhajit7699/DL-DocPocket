@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>DocPocket</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Home screen -->
+  <section id="home" class="screen active">
+    <header class="home-head">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor" opacity=".25"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h1>DocPocket</h1>
+          <p class="tag">No ads · Works offline · Private</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <button id="btnOpen" class="btn-primary big">
+        <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Open a file
+      </button>
+      <p class="hint">PDF · Word (.docx) · Excel (.xlsx, .xls, .csv) · PowerPoint (.pptx) · Text · Images</p>
+
+      <div class="new-row">
+        <button class="chip-btn" data-new="docx"><span class="dot k-docx"></span>New Word</button>
+        <button class="chip-btn" data-new="xlsx"><span class="dot k-xlsx"></span>New Excel</button>
+        <button class="chip-btn" data-new="txt"><span class="dot k-text"></span>New Text</button>
+      </div>
+
+      <div class="recent-head">
+        <h2>Recent</h2>
+        <button id="btnClearRecent" class="link-btn">Clear</button>
+      </div>
+      <ul id="recentList" class="recent"></ul>
+      <div id="recentEmpty" class="empty">
+        No recent files yet.<br>
+        Tap <b>Open a file</b>, or in your file manager / WhatsApp choose <b>Open with → DocPocket</b>.
+      </div>
+    </main>
+    <input id="filePicker" type="file" hidden
+      accept=".pdf,.docx,.docm,.xlsx,.xlsm,.xls,.ods,.csv,.pptx,.txt,.md,.json,.xml,.log,.html,.htm,.jpg,.jpeg,.png,.gif,.webp,.bmp,.doc,.ppt">
+  </section>
+
+  <!-- Document screen -->
+  <section id="viewer" class="screen">
+    <header class="bar">
+      <button id="btnBack" class="icon-btn" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="title-wrap">
+        <div id="docTitle" class="doc-title"></div>
+        <div id="docSub" class="doc-sub"></div>
+      </div>
+      <button id="btnEdit" class="pill-btn" hidden>Edit</button>
+      <button id="btnSave" class="pill-btn primary" hidden>Save</button>
+      <button id="btnMenu" class="icon-btn" aria-label="More">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+      </button>
+    </header>
+    <div id="toolbar" class="toolbar" hidden></div>
+    <div id="docHost" class="doc-host"></div>
+    <div id="pageBadge" class="page-badge" hidden></div>
+    <div id="zoomCtl" class="zoom-ctl" hidden>
+      <button data-z="-" aria-label="Zoom out">−</button>
+      <button data-z="fit" aria-label="Fit width">Fit</button>
+      <button data-z="+" aria-label="Zoom in">+</button>
+    </div>
+  </section>
+
+  <!-- Overflow menu -->
+  <div id="menu" class="menu" hidden>
+    <button data-act="saveas">Save as a copy…</button>
+    <button data-act="share">Share</button>
+    <button data-act="find">Find text</button>
+    <button data-act="info">File info</button>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <div id="loading" class="loading" hidden><div class="spinner"></div><div id="loadingText">Opening…</div></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

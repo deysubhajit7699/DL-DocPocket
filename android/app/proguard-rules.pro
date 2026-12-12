@@ -1,0 +1,2 @@
+-keepattributes JavascriptInterface
+-keepclassmembers class com.docpocket.app.MainActivity$Bridge { @android.webkit.JavascriptInterface <methods>; }
