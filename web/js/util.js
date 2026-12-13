@@ -53,7 +53,7 @@ export function dialog(title, body, buttons = [{ label: 'OK', value: true, cls: 
     $('#modalTitle').textContent = title;
     const b = $('#modalBody'); b.innerHTML = '';
     if (typeof body === 'string') b.append(h('p', { style: { margin: 0, lineHeight: 1.5 } }, body)); else if (body) b.append(body);
-    const acts = $('#modalActions'); acts.innerHTML = '';
+    const acts = $('#modalActions'); acts.innerHTML = ''; acts.className = 'modal-actions';
     const close = (v) => { m.hidden = true; m.onclick = null; dialog.active = null; resolve(v); };
     for (const btn of buttons) acts.append(h('button', { class: btn.cls || '', onclick: () => close(typeof btn.value === 'function' ? btn.value() : btn.value) }, btn.label));
     m.onclick = (e) => { if (e.target === m) close(null); };

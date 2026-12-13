@@ -313,7 +313,50 @@ async function goHome() {
   renderRecent();
 }
 
+// ---------------- about / copyright ----------------
+// Shown once on the very first launch, and any time from the ⓘ button on the home screen.
+// When you release a new version, raise APP_VERSION together with versionName in android/app/build.gradle.kts.
+const APP_VERSION = '1.1';
+const ABOUT_SEEN_KEY = 'docpocket.aboutSeen';
+
+function aboutBody() {
+  const logo = $('#home .logo').cloneNode(true);
+  return h('div', { class: 'about' },
+    logo,
+    h('div', { class: 'about-app' }, 'DocPocket'),
+    h('div', { class: 'about-ver' }, `Version ${APP_VERSION} · Ad-free document reader`),
+    h('div', { class: 'about-by' }, 'Designed and developed by'),
+    h('div', { class: 'about-name' }, 'Subhajit Dey'),
+    h('div', { class: 'about-co' }, 'Deyta Loops (DL)'),
+    h('p', { class: 'about-copy' }, `© ${Math.max(2026, new Date().getFullYear())} Subhajit Dey, Deyta Loops (DL). All rights reserved.`),
+    h('p', { class: 'about-terms' },
+      'DocPocket is free to use. Do not copy, modify, re-sell or re-publish this app, its name or its design without written permission from Deyta Loops.'),
+    h('p', { class: 'about-oss' },
+      'Built with the open-source libraries PDF.js, pdf-lib, SheetJS, JSZip and docx-preview, each used under its own licence.'),
+  );
+}
+
+async function showAbout(firstLaunch = false) {
+  const acts = $('#modalActions');
+  const shown = dialog(firstLaunch ? 'Welcome to DocPocket' : 'About DocPocket', aboutBody(), [
+    { label: firstLaunch ? 'I understand, continue' : 'Close', value: true, cls: 'primary' },
+  ]);
+  acts.classList.add('about-actions');
+  const ok = await shown;
+  acts.classList.remove('about-actions');
+  return ok;
+}
+
+function showAboutOnFirstLaunch() {
+  let seen = false;
+  try { seen = localStorage.getItem(ABOUT_SEEN_KEY) === '1'; } catch { /* storage off: show it */ }
+  if (seen) return;
+  // Only the button marks it as seen; closing it another way shows it again next launch.
+  showAbout(true).then((ok) => { if (ok) try { localStorage.setItem(ABOUT_SEEN_KEY, '1'); } catch { /* ignore */ } });
+}
+
 // ---------------- wire up UI ----------------
+$('#btnAbout').addEventListener('click', () => showAbout(false));
 $('#btnOpen').addEventListener('click', () => {
   if (Native) Native.pickFile(); else $('#filePicker').click();
 });
@@ -343,6 +386,7 @@ $('#zoomCtl').addEventListener('click', (e) => { const z = e.target.dataset.z; i
 window.addEventListener('beforeunload', (e) => { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
 
 renderRecent();
+showAboutOnFirstLaunch();
 if (Native) Native.ready();
 // Test hook for the desktop browser: ?open=path loads a file served next to the app.
 const q = new URLSearchParams(location.search).get('open');

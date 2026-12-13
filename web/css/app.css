@@ -48,6 +48,21 @@ svg { width: 22px; height: 22px; flex: none; }
 .logo svg { width: 30px; height: 30px; }
 .brand h1 { margin: 0; font-size: 24px; letter-spacing: -.3px; }
 .tag { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.about-btn { margin-left: auto; color: var(--muted); }
+
+/* ---------- About / copyright (shown on first launch and from the ⓘ button) ---------- */
+.about { text-align: center; line-height: 1.5; }
+.about .logo { margin: 2px auto 10px; }
+.about-app { font-weight: 700; font-size: 17px; }
+.about-ver { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+.about-by { color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: .6px; }
+.about-name { font-size: 20px; font-weight: 700; letter-spacing: -.2px; }
+.about-co { color: var(--brand); font-weight: 600; }
+.about-copy { margin: 14px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 600; font-size: 13.5px; }
+.about-terms { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.about-oss { margin: 0; color: var(--muted); font-size: 11.5px; }
+.modal-actions.about-actions { justify-content: center; }
+.modal-actions.about-actions button { flex: 1; }
 .home-main { padding: 12px 20px calc(30px + var(--safe-bottom)); max-width: 720px; width: 100%; margin: 0 auto; }
 .btn-primary { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 16px;
   display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; }
